@@ -1,0 +1,46 @@
+{
+  "name": "aeth",
+  "version": "1.1.0",
+  "private": true,
+  "description": "games, proxy, movies and chat in one site",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "format": "prettier --write .",
+    "lint": "eslint index.js monitor.js lc-relay.js movie-relay.js lib/ scripts/ tests/ public/",
+    "lint:fix": "eslint index.js monitor.js lc-relay.js movie-relay.js lib/ scripts/ tests/ public/ --fix",
+    "check": "node scripts/check-source.js",
+    "stamp": "node scripts/stamp-assets.js",
+    "pack:public": "node scripts/pack-public.js",
+    "test": "node --test tests/*.test.js",
+    "bench:backend": "node scripts/benchmark-backend.js",
+    "bench:storage": "node scripts/benchmark-storage.js"
+  },
+  "license": "AGPL-3.0-or-later",
+  "dependencies": {
+    "@fastify/static": "^10.1.10",
+    "@mercuryworkshop/epoxy-transport": "3.0.1",
+    "@mercuryworkshop/libcurl-transport": "2.0.5",
+    "@mercuryworkshop/scramjet": "2.0.67-alpha.2",
+    "@mercuryworkshop/scramjet-controller": "0.0.14",
+    "@mercuryworkshop/wisp-js": "^0.4.1",
+    "fastify": "^5.12.8",
+    "wispurr": "4.2.1",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "acorn": "^8.19.0",
+    "eslint": "^10.8.0",
+    "globals": "^17.11.0",
+    "html-minifier-terser": "^7.2.0",
+    "parse5-sax-parser": "^8.0.1",
+    "prettier": "^3.9.6",
+    "terser": "^5.51.4"
+  },
+  "packageManager": "pnpm@10.32.1"
+}
